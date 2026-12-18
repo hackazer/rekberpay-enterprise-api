@@ -169,6 +169,11 @@ On the Platform API, data of another partner, of the other mode, or of a user wh
 
 Reference: [Errors](https://docs.rekberpay.com/reference/errors), guide: [Errors and rate limits](https://docs.rekberpay.com/guides/errors-and-rate-limits).
 
+Send `Content-Type: application/json` only when the request has a JSON body. A
+`DELETE` or `POST` with that header and an empty body is refused before your key
+is even checked, with `400 FST_ERR_CTP_EMPTY_JSON_BODY`. The samples in this repo
+already do this.
+
 ## Rate limits
 
 Every call counts against a shared budget of **300 requests a minute per user**. A workspace key counts against the member who created it, so all keys of one member share those 300. A call with no valid credential counts against a stricter budget per IP. Many routes add their own budget on top:
