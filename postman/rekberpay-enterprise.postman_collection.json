@@ -1,0 +1,1749 @@
+{
+    "info": {
+        "name": "RekberPay Enterprise API",
+        "description": "B2B escrow and Platform API calls made with a workspace API key. Set apiKey to your rpe_test_ key and keep it in Sandbox while you build. Every write carries a fresh Idempotency-Key ({{$guid}}); reuse the same key only to retry the same request. Docs: https://docs.rekberpay.com",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "auth": {
+        "type": "bearer",
+        "bearer": [
+            {
+                "key": "token",
+                "value": "{{apiKey}}",
+                "type": "string"
+            }
+        ]
+    },
+    "variable": [
+        {
+            "key": "baseUrl",
+            "value": "https://api.rekberpay.com/v1"
+        },
+        {
+            "key": "apiKey",
+            "value": "rpe_test_xxx"
+        },
+        {
+            "key": "partnerUserRef",
+            "value": "seller-2001"
+        },
+        {
+            "key": "dealId",
+            "value": "3e4f5a6b-7c8d-4e9f-a0b1-c2d3e4f5a6b7"
+        },
+        {
+            "key": "milestoneId",
+            "value": "4f5a6b7c-8d9e-4fa0-b1c2-d3e4f5a6b7c8"
+        },
+        {
+            "key": "checkoutToken",
+            "value": "<checkout-token>"
+        },
+        {
+            "key": "bankAccountId",
+            "value": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d"
+        },
+        {
+            "key": "withdrawalId",
+            "value": "6b7c8d9e-0f1a-4b2c-9d3e-4f5a6b7c8d9e"
+        },
+        {
+            "key": "counterpartyId",
+            "value": "65a9cb75-cdda-42b1-ba52-92556224d81a"
+        },
+        {
+            "key": "payoutInstructionId",
+            "value": "07fe6fe5-8633-4713-af38-63e30ff1405a"
+        },
+        {
+            "key": "b2bDealId",
+            "value": "00fd2881-a2e2-4def-8d22-c7b2470b7a89"
+        },
+        {
+            "key": "b2bMilestoneId",
+            "value": "51191549-0ebf-4426-8a01-7e5dd8cf6f3c"
+        },
+        {
+            "key": "webhookId",
+            "value": "7777777a-7777-4777-8777-777777777777"
+        }
+    ],
+    "item": [
+        {
+            "name": "Platform API",
+            "item": [
+                {
+                    "name": "Get Platform settings",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/settings",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "settings"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create or link a user",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"partner_user_ref\": \"seller-2001\",\n  \"email\": \"budi.seller@example.com\",\n  \"full_name\": \"Budi Santoso\",\n  \"phone\": \"+6281234567890\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Get a user",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Update a user",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"phone\": \"+6281299998888\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Create a claim link",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/claim-link",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "claim-link"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"delivery\": \"link\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Submit KYC (multipart)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/kyc",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "kyc"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "kyc_id_type",
+                                    "value": "ktp",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_full_name_ktp",
+                                    "value": "Budi Santoso",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_nik",
+                                    "value": "3171014501900000",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_whatsapp",
+                                    "value": "081234567890",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_province",
+                                    "value": "DKI Jakarta",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_city",
+                                    "value": "Jakarta Selatan",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_district",
+                                    "value": "Kebayoran Baru",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_subdistrict",
+                                    "value": "Senayan",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_street_address",
+                                    "value": "Jl. Asia Afrika No. 8",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_bank_name",
+                                    "value": "bca",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "kyc_account_number",
+                                    "value": "1234567890",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "front",
+                                    "type": "file",
+                                    "src": []
+                                },
+                                {
+                                    "key": "selfie",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        },
+                        "description": "Use a new Idempotency-Key for every upload. Pick small JPG, PNG or WebP files for front and selfie."
+                    }
+                },
+                {
+                    "name": "Get KYC status",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/kyc",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "kyc"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Simulate a KYC result (Sandbox)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/kyc/simulate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "kyc",
+                                "simulate"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"result\": \"approved\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Create an order",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"buyer_ref\": \"buyer-1001\",\n  \"seller_ref\": \"seller-2001\",\n  \"title\": \"Custom teak desk\",\n  \"partner_order_ref\": \"ORD-55020\",\n  \"milestones\": [\n    {\n      \"title\": \"Deposit\",\n      \"amount\": 1000000\n    },\n    {\n      \"title\": \"Final payment\",\n      \"amount\": 500000\n    }\n  ],\n  \"fee_bearer\": \"split\",\n  \"fee_split_buyer_pct\": 50,\n  \"metadata\": {\n    \"listing_id\": \"L-88123\"\n  }\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Get an order",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List orders",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals?user=seller-2001&limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals"
+                            ],
+                            "query": [
+                                {
+                                    "key": "user",
+                                    "value": "seller-2001"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get a checkout link",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/checkout",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "checkout"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Simulate a payment (Sandbox, no key)",
+                    "request": {
+                        "method": "POST",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/platform/checkout/{{checkoutToken}}/simulate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "platform",
+                                "checkout",
+                                "{{checkoutToken}}",
+                                "simulate"
+                            ]
+                        },
+                        "auth": {
+                            "type": "noauth"
+                        },
+                        "description": "No API key: the checkout token (the part of the checkout url after /checkout/p/) is the credential."
+                    }
+                },
+                {
+                    "name": "Ship a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/ship",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "ship"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"courier\": \"JNE\",\n  \"tracking_number\": \"JNE0012345678\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Confirm receipt (orders:confirm)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/confirm",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "confirm"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Extend the automatic release",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/extend",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "extend"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Advance a milestone timer (Sandbox)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/simulate/advance-time",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "simulate",
+                                "advance-time"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Open a dispute",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/dispute",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "dispute"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reason\": \"The desk arrived with a cracked top. Photos are in the chat.\",\n  \"raised_by\": \"buyer\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Add dispute evidence (multipart)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/dispute/evidence",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "dispute",
+                                "evidence"
+                            ]
+                        },
+                        "body": {
+                            "mode": "formdata",
+                            "formdata": [
+                                {
+                                    "key": "note",
+                                    "value": "Photos of the cracked top and the courier receipt.",
+                                    "type": "text"
+                                },
+                                {
+                                    "key": "files",
+                                    "type": "file",
+                                    "src": []
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Read a balance",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/balance",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "balance"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List bank accounts",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/bank-accounts",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "bank-accounts"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add a bank account",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/bank-accounts",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "bank-accounts"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"bank_code\": \"BCA\",\n  \"account_number\": \"1234567890\",\n  \"holder_name\": \"Budi Santoso\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Skip the cooling-off (Sandbox)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/bank-accounts/{{bankAccountId}}/simulate/skip-cooling-off",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "bank-accounts",
+                                "{{bankAccountId}}",
+                                "simulate",
+                                "skip-cooling-off"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Request a withdrawal",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/withdrawals",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "withdrawals"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"amount\": 990000,\n  \"bank_account_id\": \"{{bankAccountId}}\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Get a withdrawal",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}/withdrawals/{{withdrawalId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}",
+                                "withdrawals",
+                                "{{withdrawalId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Unlink a user",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/users/{{partnerUserRef}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "users",
+                                "{{partnerUserRef}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel an order",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "cancel"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/platform/deals/{{dealId}}/milestones/{{milestoneId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "platform",
+                                "deals",
+                                "{{dealId}}",
+                                "milestones",
+                                "{{milestoneId}}",
+                                "cancel"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "B2B escrow",
+            "item": [
+                {
+                    "name": "List counterparties",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/counterparties?limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "counterparties"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add a counterparty",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/counterparties",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "counterparties"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"name\": \"PT Contoh Pemasok\",\n  \"country_code\": \"ID\",\n  \"relationship\": \"vendor\",\n  \"contact_email\": \"billing@pemasok.example\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Update a counterparty",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/counterparties/{{counterpartyId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "counterparties",
+                                "{{counterpartyId}}"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"contact_name\": \"Rina Wijaya\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "List payout instructions",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/payout-instructions?counterparty_id={{counterpartyId}}&status=verified",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "payout-instructions"
+                            ],
+                            "query": [
+                                {
+                                    "key": "counterparty_id",
+                                    "value": "{{counterpartyId}}"
+                                },
+                                {
+                                    "key": "status",
+                                    "value": "verified"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get a payout instruction",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/payout-instructions/{{payoutInstructionId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "payout-instructions",
+                                "{{payoutInstructionId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Add a payout instruction",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/payout-instructions",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "payout-instructions"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"label\": \"Pemasok main account\",\n  \"counterparty_id\": \"{{counterpartyId}}\",\n  \"currency\": \"IDR\",\n  \"bank_name\": \"Bank Contoh\",\n  \"account_number\": \"1234567890\",\n  \"account_holder\": \"PT Contoh Pemasok\",\n  \"country_code\": \"ID\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "List deals",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals?limit=20",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "20"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get a deal",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Create a deal",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Packaging line retrofit\",\n  \"external_ref\": \"PO-1793197989105\",\n  \"counterparty_id\": \"{{counterpartyId}}\",\n  \"currency\": \"IDR\",\n  \"funding_mode\": \"upfront\",\n  \"milestones\": [\n    {\n      \"title\": \"Design sign-off\",\n      \"amount\": 10000000\n    },\n    {\n      \"title\": \"Installation\",\n      \"amount\": 15000000\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Add a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/milestones",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "milestones"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"title\": \"Training\",\n  \"amount\": 5000000\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Activate a deal",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/activate",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "activate"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Fund the whole deal (Sandbox)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "fund"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reference\": \"TEST-001\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Fund one milestone (Sandbox)",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/milestones/{{b2bMilestoneId}}/fund",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "milestones",
+                                "{{b2bMilestoneId}}",
+                                "fund"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"method\": \"sandbox\",\n  \"reference\": \"TEST-001\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Deliver a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/milestones/{{b2bMilestoneId}}/submit-evidence",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "milestones",
+                                "{{b2bMilestoneId}}",
+                                "submit-evidence"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"evidence_summary\": \"Design drawings signed by both sides on site.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "List the approval queue",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/approvals",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "approvals"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Get an approval",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/approvals/{{b2bMilestoneId}}",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "approvals",
+                                "{{b2bMilestoneId}}"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Decide on a delivery",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/approvals/{{b2bMilestoneId}}/decide",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "approvals",
+                                "{{b2bMilestoneId}}",
+                                "decide"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"decision\": \"approved\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Release a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/milestones/{{b2bMilestoneId}}/release",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "milestones",
+                                "{{b2bMilestoneId}}",
+                                "release"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"splits\": [\n    {\n      \"payout_instruction_id\": \"{{payoutInstructionId}}\",\n      \"amount\": 10000000\n    }\n  ]\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "Dispute a milestone",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/milestones/{{b2bMilestoneId}}/dispute",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "milestones",
+                                "{{b2bMilestoneId}}",
+                                "dispute"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n  \"reason\": \"The installation was not finished on the agreed date.\"\n}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                },
+                {
+                    "name": "List payouts",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/payouts?status=settled",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "payouts"
+                            ],
+                            "query": [
+                                {
+                                    "key": "status",
+                                    "value": "settled"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "Cancel a deal",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Idempotency-Key",
+                                "value": "{{$guid}}"
+                            },
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/deals/{{b2bDealId}}/cancel",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "deals",
+                                "{{b2bDealId}}",
+                                "cancel"
+                            ]
+                        },
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{}",
+                            "options": {
+                                "raw": {
+                                    "language": "json"
+                                }
+                            }
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "name": "Events and webhooks",
+            "item": [
+                {
+                    "name": "Read the event feed",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/events?after=0&limit=50",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "events"
+                            ],
+                            "query": [
+                                {
+                                    "key": "after",
+                                    "value": "0"
+                                },
+                                {
+                                    "key": "limit",
+                                    "value": "50"
+                                }
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List webhooks",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/webhooks",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "webhooks"
+                            ]
+                        }
+                    }
+                },
+                {
+                    "name": "List deliveries",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{baseUrl}}/enterprise/webhooks/{{webhookId}}/deliveries?limit=5",
+                            "host": [
+                                "{{baseUrl}}"
+                            ],
+                            "path": [
+                                "enterprise",
+                                "webhooks",
+                                "{{webhookId}}",
+                                "deliveries"
+                            ],
+                            "query": [
+                                {
+                                    "key": "limit",
+                                    "value": "5"
+                                }
+                            ]
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

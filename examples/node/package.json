@@ -1,0 +1,11 @@
+{
+  "name": "rekberpay-enterprise-examples",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "platform": "node platform-flow.js",
+    "b2b": "node b2b-flow.js",
+    "test": "node verify-webhook.js"
+  }
+}
