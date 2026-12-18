@@ -33,12 +33,12 @@ export function verifyRekberPaySignature(secret, header, rawBody, opts = {}) {
 // ---------------------------------------------------------------- self-check
 
 // The sample delivery from the webhook guide
-// (https://docs.rekberpay.com/guides/handling-webhooks#verify), re-signed with an obviously
+// (https://docs.rekberpay.com/guides/handling-webhooks#verify), signed with an obviously
 // fake secret. Real secrets start with whsec_; never commit one.
 const SAMPLE = {
-    secret: 'example-webhook-secret-not-real',
+    secret: 'whsec_example-0000-not-a-real-secret',
     t: 1792128796,
-    header: 't=1792128796,v1=d737d7a4d0d64bbc6f74f7b9733f475b5221569e07f14e5975731ca6898e7a8d',
+    header: 't=1792128796,v1=db00166409312b9e8f552cc1f3500f819a67b9c9975e01552028a23666340bd3',
     body: '{"id":"11111118-1111-4111-8111-111111111111","seq":140544,"event":"milestone.released","account_id":"fffffff2-ffff-4fff-8fff-ffffffffffff","entity_type":"milestone","entity_id":"fffffff4-ffff-4fff-8fff-ffffffffffff","deal_id":"eeeeeee4-eeee-4eee-8eee-eeeeeeeeeeee","amount":30000000,"summary":"Released DEAL-2026-0009 / Tooling and proof approval in 2 payouts","occurred_at":"2026-10-13T14:33:16.481Z","livemode":false,"data":{"previous":null,"next":{"status":"released"}}}',
 };
 

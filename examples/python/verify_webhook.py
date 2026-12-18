@@ -43,11 +43,11 @@ def verify_rekberpay_signature(secret, header, raw_body, tolerance=TOLERANCE_SEC
 # ---------------------------------------------------------------- self-check
 
 # The sample delivery from the webhook guide
-# (https://docs.rekberpay.com/guides/handling-webhooks#verify), re-signed with an obviously
+# (https://docs.rekberpay.com/guides/handling-webhooks#verify), signed with an obviously
 # fake secret. Real secrets start with whsec_; never commit one.
-SAMPLE_SECRET = "example-webhook-secret-not-real"
+SAMPLE_SECRET = "whsec_example-0000-not-a-real-secret"
 SAMPLE_T = 1792128796
-SAMPLE_HEADER = "t=1792128796,v1=d737d7a4d0d64bbc6f74f7b9733f475b5221569e07f14e5975731ca6898e7a8d"
+SAMPLE_HEADER = "t=1792128796,v1=db00166409312b9e8f552cc1f3500f819a67b9c9975e01552028a23666340bd3"
 SAMPLE_BODY = (
     b'{"id":"11111118-1111-4111-8111-111111111111","seq":140544,"event":"milestone.released",'
     b'"account_id":"fffffff2-ffff-4fff-8fff-ffffffffffff","entity_type":"milestone",'
